@@ -1,79 +1,64 @@
-## Building a Full Stack Polls app similar to twitter polls with Spring Boot, Spring Security, JWT, React and Ant Design
+# Full-Stack Polling & Voting Web Application
+
+A full-stack polling and voting application built with **Java 11**, **Spring Boot**, **Spring Security (JWT)**, **Spring Data JPA**, **MySQL**, **React.js**, and **Ant Design**.
 
 ![App Screenshot](screenshot.png)
 
-### Tutorials
+## Tech Stack
 
-I've written a complete tutorial series for this application on The CalliCoder Blog -
+- **Backend:** Java 11, Spring Boot, Spring Security, JWT, Spring Data JPA, Hibernate, RESTful APIs, Maven
+- **Frontend:** React.js, Ant Design, HTML5, CSS3, JavaScript (ES6+)
+- **Database:** MySQL
+- **DevOps / Containerization:** Docker, Docker Compose
 
-+ [Part 1: Bootstrapping the Project and creating the basic domain models and repositories](https://www.callicoder.com/spring-boot-spring-security-jwt-mysql-react-app-part-1/)
+## Features
 
-+ [Part 2: Configuring Spring Security along with JWT authentication and Building Rest APIs for Login and SignUp](https://www.callicoder.com/spring-boot-spring-security-jwt-mysql-react-app-part-2/)
+- User registration and login with stateless **JWT** authentication
+- Role-based authorization (`ROLE_USER`, `ROLE_ADMIN`)
+- Create polls with multiple choices and expiration duration
+- Vote on active polls and view real-time vote counts and percentages
+- User profile pages showing created polls and voted polls
 
-+ [Part 3: Building Rest APIs for creating Polls, voting for a choice in a Poll, retrieving user profile etc](https://www.callicoder.com/spring-boot-spring-security-jwt-mysql-react-app-part-3/)
+## Setup Instructions
 
-+ [Part 4: Building the front-end using React and Ant Design](https://www.callicoder.com/spring-boot-spring-security-jwt-mysql-react-app-part-4/)
+### 1. Backend (`polling-app-server`)
 
-## Steps to Setup the Spring Boot Back end app (polling-app-server)
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/ayushkumaryadav2204-eng/spring-boot-react-polling-app.git
+   cd spring-boot-react-polling-app/polling-app-server
+   ```
 
-1. **Clone the application**
+2. Create a MySQL database:
+   ```sql
+   CREATE DATABASE polling_app;
+   ```
 
-	```bash
-	git clone https://github.com/callicoder/spring-security-react-ant-design-polls-app.git
-	cd polling-app-server
-	```
+3. Update `src/main/resources/application.properties` with your MySQL `spring.datasource.username` and `spring.datasource.password`.
 
-2. **Create MySQL database**
+4. Run the Spring Boot server:
+   ```bash
+   mvn spring-boot:run
+   ```
+   The backend starts on `http://localhost:8080`.
 
-	```bash
-	create database polling_app
-	```
+   Or build and run the JAR:
+   ```bash
+   mvn package
+   java -jar target/polls-0.0.1-SNAPSHOT.jar
+   ```
 
-3. **Change MySQL username and password as per your MySQL installation**
+5. **Default Roles:** `src/main/resources/data.sql` seeds `ROLE_USER` and `ROLE_ADMIN` on startup. New users are assigned `ROLE_USER` by default.
 
-	+ open `src/main/resources/application.properties` file.
+### 2. Frontend (`polling-app-client`)
 
-	+ change `spring.datasource.username` and `spring.datasource.password` properties as per your mysql installation
+1. Navigate to the client directory:
+   ```bash
+   cd ../polling-app-client
+   ```
 
-4. **Run the app**
-
-	You can run the spring boot app by typing the following command -
-
-	```bash
-	mvn spring-boot:run
-	```
-
-	The server will start on port 8080.
-
-	You can also package the application in the form of a `jar` file and then run it like so -
-
-	```bash
-	mvn package
-	java -jar target/polls-0.0.1-SNAPSHOT.jar
-	```
-5. **Default Roles**
-	
-	The spring boot app uses role based authorization powered by spring security. To add the default roles in the database, I have added the following sql queries in `src/main/resources/data.sql` file. Spring boot will automatically execute this script on startup -
-
-	```sql
-	INSERT IGNORE INTO roles(name) VALUES('ROLE_USER');
-	INSERT IGNORE INTO roles(name) VALUES('ROLE_ADMIN');
-	```
-
-	Any new user who signs up to the app is assigned the `ROLE_USER` by default.
-
-## Steps to Setup the React Front end app (polling-app-client)
-
-First go to the `polling-app-client` folder -
-
-```bash
-cd polling-app-client
-```
-
-Then type the following command to install the dependencies and start the application -
-
-```bash
-npm install && npm start
-```
-
-The front-end server will start on port `3000`.
+2. Install dependencies and start the React app:
+   ```bash
+   npm install && npm start
+   ```
+   The frontend starts on `http://localhost:3000`.
